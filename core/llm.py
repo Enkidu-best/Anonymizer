@@ -17,8 +17,11 @@ import urllib.request
 import urllib.error
 from typing import List, Tuple
 
-OLLAMA_URL   = os.environ.get('ANONYMIZER_OLLAMA_URL', 'http://localhost:11434')   # tests: a fake server
-DEFAULT_MODEL = 'qwen3.5:9b'   # Alibaba Qwen3.5, Apache-2.0; text + images, ~6.6 GB
+from common.llm_config import llm_config as lc
+
+# model and address by default - the shared setting «Разработка ПО/.models.json» (common/llm_config, «_Общая база 01»)
+OLLAMA_URL   = lc.ollama_url(env='ANONYMIZER_OLLAMA_URL')   # tests: a fake server
+DEFAULT_MODEL = lc.model('main')   # qwen3.5:9b - Alibaba Qwen3.5, Apache-2.0; text + images, ~6.6 GB
 
 _lock        = threading.Lock()
 _llm_model   = None
