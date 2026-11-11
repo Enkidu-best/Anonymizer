@@ -186,9 +186,9 @@ function llmControls() {
   if (!L) return `<span class="muted small">…</span>`;
   if (!L.available) return `<span class="muted small">${esc(t('set.ollama_off'))}</span><button class="btn sm" id="ollama-start">${esc(t('set.ollama_start'))}</button>`;
   if (!L.models.length) return `<span class="muted small">${esc(t('set.ollama_no_model'))}</span>`;
-  const cur = S.settings.llm_model || L.model;
-  return `<select class="field" data-sel="llm_model" aria-label="${esc(t('set.model'))}">${L.models.map(m => `<option ${m === cur ? 'selected' : ''}>${esc(m)}</option>`).join('')}</select>
-    <span class="muted small">${esc(L.has_model || L.models.includes(cur) ? t('set.ollama_ready') : t('set.ollama_no_model'))}</span>`;
+  const cur = S.settings.llm_model || '';   // '' - from the shared setting «.models.json» (01б)
+  return `<select class="field" data-sel="llm_model" aria-label="${esc(t('set.model'))}"><option value="" ${cur ? '' : 'selected'}>${esc(t('set.model_shared', { m: L.default || L.model }))}</option>${L.models.map(m => `<option value="${esc(m)}" ${m === cur ? 'selected' : ''}>${esc(m)}</option>`).join('')}</select>
+    <span class="muted small">${esc(L.has_model ? t('set.ollama_ready') : t('set.ollama_no_model'))}</span>`;
 }
 async function openJobs() {
   let rows = [];

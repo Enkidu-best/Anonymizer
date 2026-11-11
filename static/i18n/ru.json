@@ -322,6 +322,7 @@
   "set.use_llm_d": "Проверяет найденное и подбирает падеж в спорных местах. Медленнее, работает в очереди видеокарты",
   "set.model": "Модель",
   "set.model_d": "Локальная нейросеть Ollama",
+  "set.model_shared": "Из общей настройки ({m})",
   "set.ollama_ready": "Ollama: готова",
   "set.ollama_off": "Ollama не запущена",
   "set.ollama_start": "Запустить",

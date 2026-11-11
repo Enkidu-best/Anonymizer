@@ -239,7 +239,8 @@ def _llm_state() -> dict:
         s = check_ollama()
         model = user_settings.get()['llm_model'] or DEFAULT_MODEL
         _LLM_CACHE.update(t=time.time(), state={'available': s['available'], 'models': s['models'],
-                                                'model': model, 'has_model': model in s['models']})
+                                                'model': model, 'has_model': model in s['models'],
+                                                'default': DEFAULT_MODEL})   # «Из общей настройки (…)» in «Настройки»
     return _LLM_CACHE['state']
 
 

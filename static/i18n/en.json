@@ -322,6 +322,7 @@
   "set.use_llm_d": "Checks what was found and chooses the case in doubtful places. Slower, works in the GPU queue",
   "set.model": "Model",
   "set.model_d": "Local neural network Ollama",
+  "set.model_shared": "From the shared setting ({m})",
   "set.ollama_ready": "Ollama: ready",
   "set.ollama_off": "Ollama is not running",
   "set.ollama_start": "Start",
