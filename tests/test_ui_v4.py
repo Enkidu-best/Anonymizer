@@ -927,3 +927,41 @@ def test_build_restart_by_launcher_and_window(chromium, tmp_path):
     res = check_restart([sys.executable, 'app.py'], 8075, ROOT, env, ready_selector='#content h1', browser=chromium)
     bad = [k for k, v in res.items() if not v]
     assert not bad, (bad, res)
+
+
+def test_studio_keyboard_import_and_theme_override(any_page, tmp_path):
+    """Studio: the active import zone preserves its keyboard and narrow-window workflow."""
+    pg = any_page
+    pg.set_viewport_size({'width': 900, 'height': 800})
+    pg.emulate_media(color_scheme='dark')
+    dark_bg = pg.evaluate("getComputedStyle(document.body).backgroundColor")
+    # Explicit light overrides dark OS; explicit dark restores the shared system palette.
+    pg.click('#mi-theme')
+    light_bg = pg.evaluate("getComputedStyle(document.body).backgroundColor")
+    assert light_bg != dark_bg
+    assert pg.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--studio-background').trim()")
+    pg.click('#mi-theme')
+    assert pg.evaluate("getComputedStyle(document.body).backgroundColor") == dark_bg
+    pg.click('#mi-theme')
+    pg.emulate_media(color_scheme='light')
+    assert pg.evaluate("getComputedStyle(document.body).backgroundColor") == light_bg
+    drop = pg.locator('#drop-anon')
+    assert pg.is_disabled('#go-anon')
+    pg.keyboard.press('Tab')
+    for _ in range(22):
+        if drop.evaluate('node => node === document.activeElement'):
+            break
+        pg.keyboard.press('Tab')
+    assert drop.evaluate("""node => {
+        const css = getComputedStyle(node);
+        return node === document.activeElement && node.matches(':focus-visible')
+            && css.outlineStyle === 'solid' && css.outlineWidth === '2px';
+    }""")
+    with pg.expect_file_chooser() as picker:
+        pg.keyboard.press('Enter')
+    picker.value.set_files(str(make_txt(tmp_path / 'Контроль.txt', CONTRACT[0])))
+    pg.wait_for_selector('#drop-anon.strip')
+    pg.wait_for_function("!document.getElementById('go-anon').disabled")
+    action = pg.locator('#go-anon').bounding_box()
+    assert action is not None and action['y'] + action['height'] < 800
+    process(pg)
